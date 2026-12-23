@@ -1,52 +1,44 @@
-<# 
-.SYNOPSIS 
-  Exports the Run As certificate from an Azure Automation account to a hybrid worker in that account. 
-   
-.DESCRIPTION 
-  This runbook exports the Run As certificate from an Azure Automation account to a hybrid worker in that account. 
-  Run this runbook in the hybrid worker where you want the certificate installed. 
-  This allows the use of the AzureRunAsConnection to authenticate to Azure and manage Azure resources from runbooks running in the hybrid worker. 
- 
-.EXAMPLE 
-  .\Export-RunAsCertificateToHybridWorker 
- 
-.NOTES 
-   AUTHOR: Azure Automation Team 
-   LASTEDIT: 2016.10.13 
+<#
+.SYNOPSIS
+  Confirms a hybrid worker can sign in to Azure with a managed identity.
+
+.DESCRIPTION
+  This runbook used to export the Run As certificate from an Azure Automation account to a hybrid worker.
+  Azure Automation retired Run As accounts on September 30, 2023, which means there's no certificate left to export.
+  Managed identities replaced them. There's no certificate or password to store or rotate.
+
+  Before you run this:
+    1. Turn on the system-assigned managed identity for the Automation account.
+       If the hybrid worker is an Azure VM, you can use the VM's managed identity instead.
+    2. Give that identity the Reader role (or whatever your runbooks need) on the right scope.
+    3. Install the Az.Accounts and Az.Automation modules on the hybrid worker.
+  Then run this runbook on the hybrid worker.
+
+  In your other runbooks, replace the AzureRunAsConnection sign-in with the Connect-AzAccount line below.
+
+.PARAMETER SubscriptionId
+  The subscription to check. Leave it out to use the identity's default subscription.
+
+.LINK
+  https://learn.microsoft.com/azure/automation/migrate-run-as-accounts-managed-identity
 #>
 
-[OutputType([string])] 
-
-# Set the password used for this certificate
-$Password = "YourStrongPasswordForTheCert"
+param(
+    [string] $SubscriptionId
+)
 
 # Stop on errors
-$ErrorActionPreference = 'stop'
+$ErrorActionPreference = 'Stop'
 
-# Get the management certificate that will be used to make calls into Azure Service Management resources
-$RunAsCert = Get-AutomationCertificate -Name "AzureRunAsCertificate"
-       
-# location to store temporary certificate in the Automation service host
-$CertPath = Join-Path $env:temp  "AzureRunAsCertificate.pfx"
-   
-# Save the certificate
-$Cert = $RunAsCert.Export("pfx",$Password)
-Set-Content -Value $Cert -Path $CertPath -Force -Encoding Byte | Write-Verbose 
+# Don't pick up a sign-in left over from another job on this worker
+Disable-AzContextAutosave -Scope Process | Out-Null
 
-Write-Output ("Importing certificate into local machine root store from " + $CertPath)
-$SecurePassword = ConvertTo-SecureString $Password -AsPlainText -Force
-Import-PfxCertificate -FilePath $CertPath -CertStoreLocation Cert:\LocalMachine\My -Password $SecurePassword -Exportable | Write-Verbose
+# Sign in with the managed identity
+Connect-AzAccount -Identity | Out-Null
 
-# Test that authentication to Azure ARM is working
-$RunAsConnection = Get-AutomationConnection -Name "AzureRunAsConnection" 
-    
-Add-AzureRmAccount `
-    -ServicePrincipal `
-    -TenantId $RunAsConnection.TenantId `
-    -ApplicationId $RunAsConnection.ApplicationId `
-    -CertificateThumbprint $RunAsConnection.CertificateThumbprint | Write-Verbose
+if ($SubscriptionId) {
+    Set-AzContext -SubscriptionId $SubscriptionId | Out-Null
+}
 
-Select-AzureRmSubscription -SubscriptionId $RunAsConnection.SubscriptionID | Write-Verbose
-
-# List automation accounts to confirm ARM calls are working
-Get-AzureRmAutomationAccount | Select AutomationAccountName
+# List automation accounts to confirm Azure calls are working
+Get-AzAutomationAccount | Select-Object AutomationAccountName
