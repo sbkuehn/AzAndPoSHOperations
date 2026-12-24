@@ -16,7 +16,7 @@ The name of the Log Analytics workspace where Sentinel is enabled.
 .\Remove-Sentinel.ps1 -ResourceGroupName "RG-Security" -WorkspaceName "LA-Workspace"
 
 .NOTES
-Author: Your Name
+Author: Shannon Eldridge-Kuehn
 Date:   2025-08-24
 #>
 [CmdletBinding()]
