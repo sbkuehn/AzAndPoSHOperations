@@ -1,6 +1,6 @@
 # AzAndPoSHOperations
 
-Scripts, queries, and templates for day-to-day Azure and Windows Server operations. Most of them started as a fix for something I needed to do more than once.
+Scripts, queries, and templates I use for day-to-day Azure or Windows Server operations. Most of them started as a fix for something I needed to do more than once.
 
 **Author:** Shannon Eldridge-Kuehn  
 **Last updated:** December 24, 2026
