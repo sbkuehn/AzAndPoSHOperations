@@ -1,3 +1,23 @@
+<#
+.SYNOPSIS
+    Exports details for every disk snapshot in an Azure tenant to a CSV file.
+
+.DESCRIPTION
+    Loops through every subscription the signed-in account can see, then collects each snapshot's
+    name, resource group, creation date, and source disk ID.
+    Update the $path variable before running.
+
+.EXAMPLE
+    .\getSnapshotInfo.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2024-04-21
+    Requirements:
+        - Az PowerShell module
+        - Reader on the target subscriptions
+#>
+
 # Login to Azure
 Connect-AzAccount
 

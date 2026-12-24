@@ -1,3 +1,41 @@
+<#
+.SYNOPSIS
+    Creates an Azure Key Vault with an access policy for an admin user.
+
+.DESCRIPTION
+    Creates a resource group, then a Key Vault enabled for disk encryption, deployment, and template deployment.
+    The last step gives the admin user full permissions to keys, secrets, certificates, and storage.
+    The vault uses access policies instead of Azure RBAC.
+
+.PARAMETER subscriptionName
+    The name of the subscription that will hold the Key Vault.
+
+.PARAMETER resourceGroupName
+    The name of the resource group to create.
+
+.PARAMETER keyVaultName
+    The name of the Key Vault. Key Vault names must be globally unique.
+
+.PARAMETER location
+    The Azure region for the resource group and Key Vault.
+
+.PARAMETER keyVaultAdminUser
+    The user principal name of the person who will manage the vault.
+
+.EXAMPLE
+    .\createKeyVault.ps1 -subscriptionName "My Subscription" -resourceGroupName "rg-keyvault" `
+                         -keyVaultName "kv-demo-001" -location "eastus" `
+                         -keyVaultAdminUser "admin@yourdomainname.com"
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2021-08-26
+    Updated: 2026-12-23
+    Requirements:
+        - Az PowerShell module (Az.KeyVault 6.0.0 or later)
+        - Contributor or Owner rights on the target subscription
+#>
+
 param(
         [Parameter(Mandatory=$true)]
         [string] $subscriptionName,

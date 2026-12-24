@@ -1,3 +1,25 @@
+<#
+.SYNOPSIS
+    Exports VM disk and snapshot details across an Azure tenant to one CSV file.
+
+.DESCRIPTION
+    Loops through every VM in every subscription the signed-in account can see. For each VM, the script
+    collects the attached managed disks plus the snapshots in the VM's resource group.
+    The script prompts for the path of the CSV file.
+
+    Snapshots are listed once per VM, so a resource group with several VMs will show repeats.
+
+.EXAMPLE
+    .\getDiskandSnapshotInfo.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2024-12-03
+    Requirements:
+        - Az PowerShell module
+        - Reader on the target subscriptions
+#>
+
 # Connect to Azure
 Connect-AzAccount
 

@@ -1,8 +1,24 @@
 <#
-Created 
-2018.03.02
-Shannon Kuehn
-Last Updated
+.SYNOPSIS
+    Uninstalls every Az PowerShell module in parallel with a PowerShell workflow.
+
+.DESCRIPTION
+    Use this script when the Az cmdlets stop working properly. The workflow removes the modules in parallel,
+    then runs a second time to catch anything left behind.
+
+.EXAMPLE
+    .\workflowCleanUpPoSH.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Created: 2018-03-02
+    Date:   2019-05-18
+    Requirements:
+        - Windows PowerShell 5.1, since PowerShell 6 dropped support for workflows
+        - Run as administrator
+#>
+
+<#
 © 2018 Microsoft Corporation. 
 All rights reserved. Sample scripts/code provided herein are not supported under any Microsoft standard support program or 
 service. The sample scripts/code are provided AS IS without warranty of any kind. Microsoft disclaims all implied warranties 

@@ -1,8 +1,26 @@
 <#
-Created 
-2021.03.14
-Shannon Kuehn
-Last Updated
+.SYNOPSIS
+    Creates an inventory of Log Analytics workspaces across Azure subscriptions.
+
+.DESCRIPTION
+    Uses Azure Resource Graph to find every Log Analytics workspace, then collects the name, resource group,
+    location, SKU, and permissions model of each one. Results are sorted by name before the export to CSV.
+
+    The script starts with exploratory queries that show the available fields. The last section returns the
+    same results as a PSCustomObject, which allows for multiple ways to save or output the results.
+
+.EXAMPLE
+    .\logAnalyticsInventory.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2021-03-13
+    Requirements:
+        - PowerShell 5.1 or higher
+        - Az.ResourceGraph module (Install-Module Az.ResourceGraph -Scope CurrentUser)
+#>
+
+<#
 © 2021 Microsoft Corporation. 
 All rights reserved. Sample scripts/code provided herein are not supported under any Microsoft standard support program or 
 service. The sample scripts/code are provided AS IS without warranty of any kind. Microsoft disclaims all implied warranties 
@@ -12,24 +30,6 @@ Microsoft, its authors, or anyone else involved in the creation, production, or 
 damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of 
 business information, or other pecuniary loss) arising out of the use of or inability to use the sample scripts or 
 documentation, even if Microsoft has been advised of the possibility of such damages.
-.SYNOPSIS 
-  Creates an inventory of Log Analytics workspaces deployed across a number of Azure subscriptions. Requires the Az.ResourceGraph PowerShell module. This needs to be installed
-  separately (Install-Module Az.ResourceGraph -Scope CurrentUser). Additionally, the Az modules require PowerShell 5.1 or greater, so a PSCustomObject could also be used to 
-  return the results to the output stream. This allows for multiple ways to save or output the results.
-   
-.DESCRIPTION 
-  This script extracts all Log Analytics workspaces deployed across a number of subscriptions and stores them as a variable. 
-  Then the script loops through each subscription and extracts specific information about each Log Analytics workspace: name, resource group, location, sku, permissions model.
-  Afterward, the script creates a PS Object and sorts results on name.
-  Lastly, the script exports all data into a CSV file for use.
- 
-.EXAMPLE 
-  
- 
-.NOTES 
-   AUTHOR: Shannon Kuehn
-   LASTEDIT: 2021.03.14
-
 #>
 
 # Exploratory queries

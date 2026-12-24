@@ -14,12 +14,13 @@
     The name of the Azure Storage Account.
 
 .EXAMPLE
-    PS C:\> .\Get-StorageAccountResourceId.ps1 -rGroupName "rg-diagnostics" -saName "bootdiagstorage01"
+    PS C:\> .\getStorResID.ps1 -rGroupName "rg-diagnostics" -saName "bootdiagstorage01"
 
     /subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-diagnostics/providers/Microsoft.Storage/storageAccounts/bootdiagstorage01
 
 .NOTES
     Author: Shannon Eldridge-Kuehn
+    Date:   2025-08-23
     Version: 1.0
     Requirements:
         - Az PowerShell module

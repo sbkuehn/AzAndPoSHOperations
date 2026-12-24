@@ -7,6 +7,13 @@ This snippet lists all Microsoft.OperationsManagement/solutions resources in a g
 
 .PARAMETER ResourceGroupName
 The resource group that contains the Log Analytics workspace.
+
+.EXAMPLE
+.\checkLASolutions.ps1 -ResourceGroupName "RG-Security"
+
+.NOTES
+Author: Shannon Eldridge-Kuehn
+Date:   2025-08-24
 #>
 
 [CmdletBinding()]

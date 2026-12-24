@@ -1,4 +1,26 @@
 <#
+.SYNOPSIS
+    Turns off soft delete on a Recovery Services vault, then deletes its backup items.
+
+.DESCRIPTION
+    Finds the Recovery Services vaults in the current subscription, then turns off soft delete on the first one.
+    The script lists the Azure VM backup items in that vault, then stops protection for the first two.
+    Their recovery points are deleted permanently.
+
+    Check which vault comes back first before running.
+
+.EXAMPLE
+    .\softDeleteBkup.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2020-08-27
+    Requirements:
+        - Az PowerShell module (Az.RecoveryServices)
+        - Backup Contributor or higher
+#>
+
+<#
 © 2020 Microsoft Corporation. 
 All rights reserved. Sample scripts/code provided herein are not supported under any Microsoft standard support program 
 or service. The sample scripts/code are provided AS IS without warranty of any kind. Microsoft disclaims all implied 
@@ -8,22 +30,6 @@ shall Microsoft, its authors, or anyone else involved in the creation, productio
 any damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of 
 business information, or other pecuniary loss) arising out of the use of or inability to use the sample scripts or 
 documentation, even if Microsoft has been advised of the possibility of such damages.
-.SYNOPSIS
-  Discovers all Recovery Services vaults in any target subscription, identifies the Vault ID, stores the Vault ID as a variable, removes soft delete on the Recovery Services
-  Vault, identifies the backup items still stored in the target Recovery Services Vault, and forcibly removes the items stored after the soft delete is removed.
-.DESCRIPTION
-  Forcibly removes backup items that were in a soft delete state.
-.PARAMETER 
-  Built upon outputs of script.
-.INPUTS
-  None
-.OUTPUTS
-  None
-.NOTES
-  Version:        1.0
-  Author:         Shannon Kuehn
-  Creation Date:  2020.08.27
-  Purpose/Change: Initial script development
 #>
 
 $vault = Get-AzRecoveryServicesVault

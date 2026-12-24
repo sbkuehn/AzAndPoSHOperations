@@ -36,6 +36,11 @@
 .EXAMPLE
   .\moveMonitoring.ps1 -WorkspaceId "<workspace ID>" -WhatIf
 
+.NOTES
+  Author: Shannon Eldridge-Kuehn
+  Date:   2021-02-26
+  Updated: 2026-12-23
+
 .LINK
   https://learn.microsoft.com/azure/azure-monitor/agents/azure-monitor-agent-migration
 #>

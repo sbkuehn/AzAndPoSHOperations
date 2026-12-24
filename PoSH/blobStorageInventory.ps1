@@ -8,21 +8,12 @@
     storage accounts (StorageV2 and BlobStorage kinds). For each account, 
     it retrieves the UsedCapacity metric from Azure Monitor to determine 
     the amount of data stored (in GB). Results are displayed in the console 
-    and optionally exported to a CSV file.
-
-.PARAMETER ExportFile
-    The full file path where the CSV output should be saved. 
-    If not specified, the results are only displayed on screen.
+    then exported to BlobStorageAccountInventory.csv in the current folder.
 
 .EXAMPLE
-    .\Get-BlobStorageInventory.ps1
+    .\blobStorageInventory.ps1
     Queries all Blob Storage accounts in the current tenant, retrieves usage, 
-    and outputs results to the console in table format.
-
-.EXAMPLE
-    .\Get-BlobStorageInventory.ps1 -ExportFile "C:\Temp\blob_inventory.csv"
-    Queries all Blob Storage accounts, retrieves usage, and exports results 
-    to the specified CSV file.
+    shows the results in a table, then exports them to CSV.
 
 .OUTPUTS
     PSCustomObject with the following properties:
