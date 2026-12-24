@@ -1,6 +1,11 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Deploys a Log Analytics workspace linked to an Azure Automation account.",
+    "author": "Shannon Eldridge-Kuehn",
+    "date": "2021-06-12"
+  },
   "parameters": {
     "logAnalyticsWorkspaceName": {
       "type": "String",

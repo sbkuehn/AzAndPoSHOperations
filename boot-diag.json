@@ -4,6 +4,13 @@
     "description": "Automatically enables boot diagnostics for VMs that do not have it configured.",
     "policyType": "Custom",
     "mode": "All",
+    "metadata": {
+      "version": "1.1.0",
+      "category": "Compute",
+      "author": "Shannon Eldridge-Kuehn",
+      "date": "2025-08-23",
+      "updated": "2026-12-24"
+    },
     "parameters": {
       "storageAccountId": {
         "type": "String",
@@ -38,21 +45,48 @@
         "effect": "deployIfNotExists",
         "details": {
           "type": "Microsoft.Compute/virtualMachines",
+          "name": "[field('name')]",
+          "existenceCondition": {
+            "field": "Microsoft.Compute/virtualMachines/diagnosticsProfile.bootDiagnostics.enabled",
+            "equals": "true"
+          },
           "roleDefinitionIds": [
-            "/providers/microsoft.authorization/roleDefinitions/contributor"
+            "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
           ],
           "deployment": {
             "properties": {
               "mode": "incremental",
+              "parameters": {
+                "vmName": {
+                  "value": "[field('name')]"
+                },
+                "location": {
+                  "value": "[field('location')]"
+                },
+                "storageAccountId": {
+                  "value": "[parameters('storageAccountId')]"
+                }
+              },
               "template": {
                 "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
                 "contentVersion": "1.0.0.0",
+                "parameters": {
+                  "vmName": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "storageAccountId": {
+                    "type": "string"
+                  }
+                },
                 "resources": [
                   {
                     "type": "Microsoft.Compute/virtualMachines",
                     "apiVersion": "2023-03-01",
-                    "name": "[field('name')]",
-                    "location": "[field('location')]",
+                    "name": "[parameters('vmName')]",
+                    "location": "[parameters('location')]",
                     "properties": {
                       "diagnosticsProfile": {
                         "bootDiagnostics": {

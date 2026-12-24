@@ -6,7 +6,9 @@
     "description": "Audits all VMs that do not have boot diagnostics enabled.",
     "metadata": {
       "version": "1.0.0",
-      "category": "Compute"
+      "category": "Compute",
+      "author": "Shannon Eldridge-Kuehn",
+      "date": "2025-08-19"
     },
     "policyRule": {
       "if": {
