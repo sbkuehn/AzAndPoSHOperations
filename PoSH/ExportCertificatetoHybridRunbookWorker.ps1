@@ -19,6 +19,14 @@
 .PARAMETER SubscriptionId
   The subscription to check. Leave it out to use the identity's default subscription.
 
+.EXAMPLE
+  .\ExportCertificatetoHybridRunbookWorker.ps1 -SubscriptionId "<subscription ID>"
+
+.NOTES
+  Author: Shannon Eldridge-Kuehn
+  Date:   2019-02-01
+  Updated: 2026-12-23
+
 .LINK
   https://learn.microsoft.com/azure/automation/migrate-run-as-accounts-managed-identity
 #>

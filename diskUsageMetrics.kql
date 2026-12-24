@@ -1,3 +1,16 @@
+// SYNOPSIS
+//   Shows free, used, and total disk space for each VM disk.
+//
+// DESCRIPTION
+//   Takes the latest VM insights free space readings for every disk, then works out
+//   total and used space in GB.
+//
+// NOTES
+//   Author: Shannon Eldridge-Kuehn
+//   Date:   2025-04-15
+//   Requirements:
+//     - VM insights sending performance data to the workspace
+
 InsightsMetrics
 | where Origin == "vm.azm.ms" and Namespace == "LogicalDisk" 
 | where Name in ("FreeSpaceMB", "FreeSpacePercentage")

@@ -1,3 +1,16 @@
+// SYNOPSIS
+//   Shows how much billable data a Log Analytics workspace took in.
+//
+// DESCRIPTION
+//   Adds up billable data over the last 30 days in GB, grouped into 30 day blocks.
+//   Adjust the time range as needed.
+//
+// NOTES
+//   Author: Shannon Eldridge-Kuehn
+//   Date:   2025-07-14
+//   Requirements:
+//     - Read access to the workspace
+
 union withsource = SourceWorkspace *
 | where TimeGenerated >= startofday(ago(30d)) // Adjust the time range as needed
 | where IsBillable == true // Only include billable data

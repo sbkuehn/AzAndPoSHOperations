@@ -13,7 +13,7 @@ The name of the resource group containing the Log Analytics workspace.
 The name of the Log Analytics workspace where Sentinel is enabled.
 
 .EXAMPLE
-.\Remove-Sentinel.ps1 -ResourceGroupName "RG-Security" -WorkspaceName "LA-Workspace"
+.\removeSecurityInsights.ps1 -ResourceGroupName "RG-Security" -WorkspaceName "LA-Workspace"
 
 .NOTES
 Author: Shannon Eldridge-Kuehn

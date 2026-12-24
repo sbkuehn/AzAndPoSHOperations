@@ -1,3 +1,17 @@
+// SYNOPSIS
+//   Shows free and used disk space across several Log Analytics workspaces.
+//
+// DESCRIPTION
+//   Combines VM insights data from multiple workspaces, then works out free and used
+//   space in GB for every disk. Replace the workspace IDs before running.
+//
+// NOTES
+//   Author: Shannon Eldridge-Kuehn
+//   Date:   2025-08-17
+//   Requirements:
+//     - VM insights sending performance data to the workspace
+//     - Read access to every workspace in the query
+
 union 
     workspace("workspace-id-1").InsightsMetrics,
     workspace("workspace-id-2").InsightsMetrics,

@@ -1,4 +1,32 @@
 <#
+.SYNOPSIS
+    Resizes an existing Azure VM.
+
+.DESCRIPTION
+    Powers off the VM, changes its size, then starts the VM again.
+    Plan for downtime while the script runs.
+
+.PARAMETER resourceGroup
+    The resource group that holds the VM.
+
+.PARAMETER vmName
+    The name of the VM to resize.
+
+.PARAMETER vmSize
+    The new VM size, such as Standard_D4s_v5.
+
+.EXAMPLE
+    .\resizeVm.ps1 -resourceGroup "rg-demo" -vmName "vm-demo-01" -vmSize "Standard_D4s_v5"
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2020-07-27
+    Requirements:
+        - Az PowerShell module
+        - Virtual Machine Contributor or higher
+#>
+
+<#
 © 2020 Microsoft Corporation. 
 All rights reserved. Sample scripts/code provided herein are not supported under any Microsoft standard support program 
 or service. The sample scripts/code are provided AS IS without warranty of any kind. Microsoft disclaims all implied 
@@ -8,23 +36,7 @@ shall Microsoft, its authors, or anyone else involved in the creation, productio
 any damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of 
 business information, or other pecuniary loss) arising out of the use of or inability to use the sample scripts or 
 documentation, even if Microsoft has been advised of the possibility of such damages.
-.SYNOPSIS
-  Stores a number of variables, locates the existing VM, powers it off, and adjusts the VM size.
-.DESCRIPTION
-  This script resizes existing VMs in Azure.
-.PARAMETER 
-  Required: Resource Group Name, Existing VM Name, VM Size
-.INPUTS
-  None
-.OUTPUTS
-  None
-.NOTES
-  Version:        1.0
-  Author:         Shannon Kuehn
-  Creation Date:  2020.07.27
-  Purpose/Change: Initial script development
 #>
-
 
 [CmdletBinding()]
 param(

@@ -1,3 +1,23 @@
+<#
+.SYNOPSIS
+    Exports details for every managed disk in an Azure tenant to a CSV file.
+
+.DESCRIPTION
+    Loops through every subscription the signed-in account can see, then collects each managed disk's
+    name, SKU, size, ID, resource group, and the VM using the disk.
+    Update the $path variable before running.
+
+.EXAMPLE
+    .\getDiskInfo.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2024-04-21
+    Requirements:
+        - Az PowerShell module
+        - Reader on the target subscriptions
+#>
+
 $path = "C:\Your\Path\Here\Disk_Details.csv"
 
 # Connect to Azure

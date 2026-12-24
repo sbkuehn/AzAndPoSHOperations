@@ -1,3 +1,23 @@
+<#
+.SYNOPSIS
+    Looks up Azure regions, resource providers, and API versions.
+
+.DESCRIPTION
+    A set of lookup commands to run while writing ARM or Bicep templates. They list the available regions,
+    the resource providers in a region, the resource types for a provider, then the API versions for a
+    resource type. The examples use East US with Microsoft.Compute virtual machines.
+    Update the subscription name before running.
+
+.EXAMPLE
+    .\check-api-versions-azure-regions.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Date:   2021-07-28
+    Requirements:
+        - Az PowerShell module
+#>
+
 # Connect to Azure account
 Login-AzAccount
 

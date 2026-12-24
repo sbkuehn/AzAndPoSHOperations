@@ -19,13 +19,13 @@
     The full file path where the Pi-hole hosts-style output should be saved.
 
 .EXAMPLE
-    .\Export-DnsARecords.ps1 -ZoneName "yourdomainname.com" `
-                             -ExportFile "C:\Temp\dns_export.csv" `
-                             -PiHoleHostFile "C:\Temp\pihole_hosts.txt"
+    .\convertAddsDnstoPiholeFormat.ps1 -ZoneName "yourdomainname.com" `
+                                       -ExportFile "C:\Temp\dns_export.csv" `
+                                       -PiHoleHostFile "C:\Temp\pihole_hosts.txt"
 
 .NOTES
     Author: Shannon Eldridge-Kuehn
-    Date:   2025-08-16
+    Date:   2025-08-17
 #>
 
 [CmdletBinding()]

@@ -13,7 +13,7 @@
     The full file path where the CSV output should be saved.
 
 .EXAMPLE
-    .\Export-DnsARecords.ps1 -ZoneName "yourdomainname.com" -ExportFile "C:\Temp\dns_export.csv"
+    .\exportDnsRecordsADDS.ps1 -ZoneName "yourdomainname.com" -ExportFile "C:\Temp\dns_export.csv"
 
 .NOTES
     Author: Shannon Eldridge-Kuehn

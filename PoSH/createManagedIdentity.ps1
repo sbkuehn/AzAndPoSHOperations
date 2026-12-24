@@ -17,15 +17,16 @@
     The Azure region (location) in which to deploy the managed identity.
 
 .EXAMPLE
-    PS C:\> .\New-ManagedIdentity.ps1 -IdentityName "policyIdentity01" `
-                                      -ResourceGroupName "rg-identities" `
-                                      -Location "eastus"
+    PS C:\> .\createManagedIdentity.ps1 -IdentityName "policyIdentity01" `
+                                        -ResourceGroupName "rg-identities" `
+                                        -Location "eastus"
 
     Creates a user-assigned managed identity named "policyIdentity01" in the "rg-identities"
     resource group in the East US region.
 
 .NOTES
     Author: Shannon Eldridge-Kuehn
+    Date:   2025-08-23
     Version: 1.0
     Requirements:
         - Az PowerShell module

@@ -18,9 +18,12 @@
         - "AD"     : Active Directory
         - "Azure"  : Azure subscription
 
+.EXAMPLE
+    .\diskSpaceUtil.ps1 -Source "AD" -ExportFile "C:\Temp\disk_usage.csv"
+
 .NOTES
     Author: Shannon Eldridge-Kuehn
-    Date:   2025-08-16
+    Date:   2025-08-17
     Requirements:
         - Active Directory module for AD queries
         - Az module for Azure queries (Install-Module Az)

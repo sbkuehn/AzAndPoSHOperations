@@ -1,9 +1,23 @@
 <#
-Created 
-2018.03.02
-Shannon Kuehn
-Last Updated
+.SYNOPSIS
+    Uninstalls every AzureRM and Az PowerShell module.
 
+.DESCRIPTION
+    Use this script when the AzureRM or Az cmdlets stop working properly. The script removes all of the
+    modules, which clears the way for a fresh install.
+
+.EXAMPLE
+    .\CleanUpPoSH.ps1
+
+.NOTES
+    Author: Shannon Eldridge-Kuehn
+    Created: 2018-03-02
+    Date:   2019-01-31
+    Requirements:
+        - Run as administrator
+#>
+
+<#
 © 2018 Microsoft Corporation. 
 All rights reserved. Sample scripts/code provided herein are not supported under any Microsoft standard support program or 
 service. The sample scripts/code are provided AS IS without warranty of any kind. Microsoft disclaims all implied warranties 

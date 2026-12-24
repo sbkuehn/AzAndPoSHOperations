@@ -8,12 +8,12 @@
     not already enabled, the script provisions (or reuses) a storage account in the VM's region and 
     enables Boot Diagnostics for that VM.
 
-.PARAMETER None
     No input parameters are required. The script will operate on all accessible subscriptions for the 
     currently authenticated account.
 
 .NOTES
     Author: Shannon Eldridge-Kuehn
+    Date:   2025-08-19
     Version: 1.1
     Requirements:
         - PowerShell 7 recommended
@@ -25,7 +25,7 @@
           organizational naming standards.
 
 .EXAMPLE
-    PS C:\> .\Enable-BootDiagnostics.ps1
+    PS C:\> .\enableAzBootDiagAll.ps1
     Runs the script interactively. Prompts for Azure login and enables Boot Diagnostics for all VMs
     in all subscriptions accessible to the account.
 #>
