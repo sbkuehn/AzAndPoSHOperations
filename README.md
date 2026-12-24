@@ -1,4 +1,4 @@
-# AzAndPoSHOperations
+# Azure and PowerShell Operations
 
 Scripts, queries, and templates I use for day-to-day Azure or Windows Server operations. Most of them started as a fix for something I needed to do more than once.
 
