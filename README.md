@@ -52,7 +52,7 @@ A few deserve extra care:
 
 | Script | What to know |
 | --- | --- |
-| [`softDeleteBkup.ps1`](PoSH/softDeleteBkup.ps1) | Permanently deletes backup recovery points from the first vault it finds. |
+| [`softDeleteBkup.ps1`](PoSH/softDeleteBkup.ps1) | Deletes backup recovery points for the VMs you name. You can undo it only during the soft delete period. |
 | [`removeUnknownContribs.ps1`](PoSH/removeUnknownContribs.ps1) | Removes role assignments without asking for confirmation. |
 | [`resizeVm.ps1`](PoSH/resizeVm.ps1) | Powers off the VM during the resize. |
 | [`vNetPeering.ps1`](PoSH/vNetPeering.ps1) | Has a create section followed by a remove section. Run only the one you need. |
@@ -81,7 +81,7 @@ A few deserve extra care:
 | [`getSnapshotInfo.ps1`](PoSH/getSnapshotInfo.ps1) | Exports every disk snapshot in a tenant |
 | [`getDiskandSnapshotInfo.ps1`](PoSH/getDiskandSnapshotInfo.ps1) | Exports VM disks and snapshots to one file |
 | [`getStorResID.ps1`](PoSH/getStorResID.ps1) | Gets the resource ID of a storage account |
-| [`softDeleteBkup.ps1`](PoSH/softDeleteBkup.ps1) | Turns off soft delete on a Recovery Services vault, then deletes backup items |
+| [`softDeleteBkup.ps1`](PoSH/softDeleteBkup.ps1) | Stops backup for the VMs you name, then deletes their recovery points |
 
 ### Monitoring and Microsoft Sentinel
 

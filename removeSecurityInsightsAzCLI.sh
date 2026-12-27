@@ -18,5 +18,4 @@ LogAnalyticsWorkspace=nameOfLogAnalyticsWorkspace
 
 az monitor log-analytics solution delete \
   --resource-group $ResourceGroupName \
-  --workspace-name $LogAnalyticsWorkspace \
-  --name SecurityInsights
+  --name "SecurityInsights($LogAnalyticsWorkspace)"

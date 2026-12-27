@@ -1,23 +1,33 @@
 <#
 .SYNOPSIS
-    Turns off soft delete on a Recovery Services vault, then deletes its backup items.
+    Stops backup for the Azure VMs you name, then deletes their recovery points.
 
 .DESCRIPTION
-    Finds the Recovery Services vaults in the current subscription, then turns off soft delete on the first one.
-    The script lists the Azure VM backup items in that vault, then stops protection for the first two.
-    Their recovery points are deleted permanently.
+    Earlier versions turned off soft delete first. Azure no longer allows that in its public regions, so deleted
+    backups now stay in a soft-deleted state for the vault's retention period, which is 14 days by default.
+    You can still bring them back during that time. After that they're gone for good.
 
-    Check which vault comes back first before running.
+    Add -WhatIf to see what would be deleted without touching anything.
+
+.PARAMETER vaultName
+    The Recovery Services vault that holds the backups.
+
+.PARAMETER vmName
+    One or more VMs to stop backing up.
 
 .EXAMPLE
-    .\softDeleteBkup.ps1
+    .\softDeleteBkup.ps1 -vaultName "rsv-demo" -vmName "vm-app-01","vm-app-02" -WhatIf
 
 .NOTES
     Author: Shannon Eldridge-Kuehn
     Date:   2020-08-27
+    Updated: 2026-12-27
     Requirements:
         - Az PowerShell module (Az.RecoveryServices)
         - Backup Contributor or higher
+
+.LINK
+    https://learn.microsoft.com/azure/backup/secure-by-default
 #>
 
 <#
@@ -32,17 +42,31 @@ business information, or other pecuniary loss) arising out of the use of or inab
 documentation, even if Microsoft has been advised of the possibility of such damages.
 #>
 
-$vault = Get-AzRecoveryServicesVault
-$vaultId = $vault[0]
-$vaultId.ID
+[CmdletBinding(SupportsShouldProcess, ConfirmImpact = "High")]
+param(
+    [Parameter(Mandatory=$true)]
+    [string] $vaultName,
+    [Parameter(Mandatory=$true)]
+    [string[]] $vmName
+)
 
-Set-AzRecoveryServicesVaultProperty -VaultId $vaultId.ID -SoftDeleteFeatureState Disable
+$ErrorActionPreference = 'Stop'
 
-Get-AzRecoveryServicesBackupItem -BackupManagementType AzureVM -WorkloadType AzureVM -VaultId $vaultId.ID
-$BackupItem = Get-AzRecoveryServicesBackupItem -BackupManagementType AzureVM -WorkloadType AzureVM -VaultId $vaultId.ID
+$vault = @(Get-AzRecoveryServicesVault | Where-Object { $_.Name -eq $vaultName })
+if ($vault.Count -ne 1) { throw "Found $($vault.Count) vaults named $vaultName in this subscription. Check Get-AzContext." }
 
-$Backup1 = $BackupItem[0]
-$Backup2 = $BackupItem[1]
+$items = Get-AzRecoveryServicesBackupItem -BackupManagementType AzureVM -WorkloadType AzureVM -VaultId $vault[0].ID
 
-Disable-AzRecoveryServicesBackupProtection -Item $Backup1 -RemoveRecoveryPoints -VaultId $vaultId -Force
-Disable-AzRecoveryServicesBackupProtection -Item $Backup2 -RemoveRecoveryPoints -VaultId $vaultId -Force
+foreach ($name in $vmName) {
+    # A backup item's name ends in the resource group, then the VM name, separated by semicolons
+    $found = @($items | Where-Object { ($_.Name -split ';')[-1] -eq $name })
+    if ($found.Count -ne 1) {
+        Write-Warning "Found $($found.Count) backup items for $name, so nothing was changed for it."
+        continue
+    }
+
+    if ($PSCmdlet.ShouldProcess($name, "Stop backup and delete recovery points")) {
+        Disable-AzRecoveryServicesBackupProtection -Item $found[0] -RemoveRecoveryPoints -VaultId $vault[0].ID -Force | Out-Null
+        Write-Output "$name is no longer backed up. Its recovery points are soft-deleted."
+    }
+}

@@ -49,7 +49,7 @@ documentation, even if Microsoft has been advised of the possibility of such dam
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
-    [striong]$vmScaleSetResourceGroup,
+    [string]$vmScaleSetResourceGroup,
     [Parameter(Mandatory=$true)]
     [string]$extensionName,
     [Parameter(Mandatory=$true)]
