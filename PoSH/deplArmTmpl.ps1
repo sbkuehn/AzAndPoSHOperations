@@ -85,7 +85,7 @@ New-AzResourceGroupDeployment `
 $job = New-AzResourceGroupDeployment `
     -Name $resDeplName `
     -ResourceGroupName $rgName `
-    -TemplateFile $templ `
+    -TemplateFile $tmpl `
     -TemplateParameterFile $params -AsJob
 
 # Check status of the job

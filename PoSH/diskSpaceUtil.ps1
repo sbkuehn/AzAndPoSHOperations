@@ -85,7 +85,7 @@ foreach ($server in $servers) {
             Write-Warning "Server $server is not reachable."
         }
     } catch {
-        Write-Error "Failed to query $server: $_"
+        Write-Error "Failed to query ${server}: $_"
     }
 }
 

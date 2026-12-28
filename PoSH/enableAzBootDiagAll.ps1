@@ -98,14 +98,16 @@ foreach ($sub in $subscriptions) {
             }
         }
 
-        $storageUri = $storageAcct.PrimaryEndpoints.Blob
-
         # Enable boot diagnostics
         try {
-            Set-AzVMBootDiagnostic -ResourceGroupName $vm.ResourceGroupName `
-                                   -VMName $vm.Name `
+            $target = Get-AzVM -ResourceGroupName $vm.ResourceGroupName -Name $vm.Name -ErrorAction Stop
+            Set-AzVMBootDiagnostic -VM $target `
                                    -Enable `
-                                   -StorageUri $storageUri -ErrorAction Stop
+                                   -ResourceGroupName $vm.ResourceGroupName `
+                                   -StorageAccountName $storageAcctName -ErrorAction Stop | Out-Null
+
+            # The line above only changes the local copy, so save it to Azure
+            Update-AzVM -ResourceGroupName $vm.ResourceGroupName -VM $target -ErrorAction Stop | Out-Null
 
             Write-Host "  -> Boot diagnostics enabled for $($vm.Name)" -ForegroundColor Green
         } catch {
