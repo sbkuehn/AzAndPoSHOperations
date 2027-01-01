@@ -56,7 +56,7 @@ A few deserve extra care:
 | [`removeUnknownContribs.ps1`](PoSH/removeUnknownContribs.ps1) | Removes role assignments without asking for confirmation. |
 | [`resizeVm.ps1`](PoSH/resizeVm.ps1) | Powers off the VM during the resize. |
 | [`vNetPeering.ps1`](PoSH/vNetPeering.ps1) | Has a create section followed by a remove section. Run only the one you need. |
-| [`enforce-tls-1-2-all-adds-winsvrs.ps1`](PoSH/enforce-tls-1-2-all-adds-winsvrs.ps1) | Changes the registry on the machine running the script, not on the remote servers. |
+| [`enforce-tls-1-2-all-adds-winsvrs.ps1`](PoSH/enforce-tls-1-2-all-adds-winsvrs.ps1) | Changes the registry on every Windows server in Active Directory. Run it with `-WhatIf` first, then try one server with `-ComputerName`. |
 | [`regResourceProvid.ps1`](PoSH/regResourceProvid.ps1) | Registers providers in the current subscription only. |
 | [`CleanUpPoSH.ps1`](PoSH/CleanUpPoSH.ps1) | Uninstalls every AzureRM and Az module on the machine. |
 
@@ -118,7 +118,7 @@ A few deserve extra care:
 | [`convertAddsDnstoPiholeFormat.ps1`](PoSH/convertAddsDnstoPiholeFormat.ps1) | Converts DNS A records to a Pi-hole hosts file |
 | [`exportDnsRecordsADDS.ps1`](PoSH/exportDnsRecordsADDS.ps1) | Exports DNS A records |
 | [`enforce-tls-1-2.ps1`](PoSH/enforce-tls-1-2.ps1) | Turns on TLS 1.2 for the local machine |
-| [`enforce-tls-1-2-all-adds-winsvrs.ps1`](PoSH/enforce-tls-1-2-all-adds-winsvrs.ps1) | Sets the TLS 1.2 registry values while looping through Windows computers in Active Directory |
+| [`enforce-tls-1-2-all-adds-winsvrs.ps1`](PoSH/enforce-tls-1-2-all-adds-winsvrs.ps1) | Turns on TLS 1.2 for every Windows server in Active Directory |
 | [`force-wsus-checkin.ps1`](PoSH/force-wsus-checkin.ps1) | Forces Windows computers to report in to WSUS |
 | [`getAllInstalledSoftware.ps1`](PoSH/getAllInstalledSoftware.ps1) | Exports the software installed on the local machine |
 | [`install-msft-edge.ps1`](PoSH/install-msft-edge.ps1) | Installs Microsoft Edge on Windows computers |
