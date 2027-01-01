@@ -22,7 +22,7 @@
 Login-AzAccount
 
 # Set Azure context
-Set-AzContext -Subscription "ca-shkuehn-demo-test"
+Set-AzContext -Subscription "<subscription name or ID>"
 
 # Lists all regions to be queried for API versions
 Get-AzLocation | more
